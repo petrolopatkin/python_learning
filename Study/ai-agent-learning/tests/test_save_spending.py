@@ -1,4 +1,4 @@
-from database import save_operations, get_db_connection
+from app.database import save_operations, get_db_connection
 
 
 def test_save_spending():

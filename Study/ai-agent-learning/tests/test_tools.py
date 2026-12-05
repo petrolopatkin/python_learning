@@ -1,8 +1,8 @@
 from decimal import Decimal
-import tools
 import pytest 
-from tools import make_json_safe
-from tools import get_monthly_report_for_gemini
+import app.tools as tools
+from app.tools import make_json_safe
+from app.tools import get_monthly_report_for_gemini
 from datetime import date as real_date
 
 def test_get_monthly_spending_report(monkeypatch):
@@ -96,10 +96,10 @@ def test_get_monthly_report_for_gemini(monkeypatch):
         }
 
     monkeypatch.setattr(
-        "tools.get_current_date", 
+        "app.tools.get_current_date", 
         lambda: real_date(2026, 10, 26)
     )
-    monkeypatch.setattr("tools.get_monthly_spending_report", fake_report,
+    monkeypatch.setattr("app.tools.get_monthly_spending_report", fake_report,
                         )
 
     result = get_monthly_report_for_gemini()

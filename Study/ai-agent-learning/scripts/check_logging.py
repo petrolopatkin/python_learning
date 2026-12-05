@@ -1,4 +1,4 @@
-from logging_config import logger
+from app.logging_config import logger
 
 logger.info("Agent started")
 logger.warning("Something unexpected happened")

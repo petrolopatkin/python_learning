@@ -1,5 +1,5 @@
 import pytest
-import database
+import app.database as database
 from decimal import Decimal
 
 

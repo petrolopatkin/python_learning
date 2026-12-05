@@ -1,5 +1,5 @@
 import pytest
-import database
+import app.database as database
 from decimal import Decimal
 
 def test_montly_summary_with_purchases(monkeypatch):

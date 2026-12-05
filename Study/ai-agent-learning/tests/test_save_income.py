@@ -1,4 +1,4 @@
-from database import get_db_connection, save_operations
+from app.database import get_db_connection, save_operations
 
 
 def test_save_income():

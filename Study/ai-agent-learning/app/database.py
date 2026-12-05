@@ -3,7 +3,7 @@ import pymysql
 from dotenv import load_dotenv
 from datetime import date
 from decimal import Decimal
-from logging_config import logger
+from app.logging_config import logger
 
 load_dotenv()
 

@@ -6,10 +6,10 @@ from google import genai
 from google.genai import errors
 from google.genai import types
 from datetime import date
-from validators import validate_spending, validate_income
-from database import save_spending, save_income, save_operations
-from tools import get_monthly_spending_report, get_monthly_report_for_gemini, get_monthly_income_report_for_gemini
-from logging_config import logger
+from app.validators import validate_spending, validate_income
+from app.database import save_spending, save_income, save_operations
+from app.tools import get_monthly_spending_report, get_monthly_report_for_gemini, get_monthly_income_report_for_gemini
+from app.logging_config import logger
 
 
 def ask_gemini(client, user_input, today):
@@ -218,35 +218,6 @@ def main():
 
             continue
 
-        elif user_input.strip().lower() == "report":
-            today = date.today()
-
-            report = get_monthly_spending_report(today.year, today.month)
-
-            print(f"\nMonthly spending report -- {today.strftime('%B, %Y')}")
-
-            if not report["totals_by_currency"]:
-                print("No purchases found this month")
-
-            else:
-                print("\nTotal spending:")
-
-                for currency, total in report["totals_by_currency"].items():
-                    print(f"  {currency}: {total:.2f}")
-
-                print("\nMost expensive purchases:")
-
-                for currency, purchase in report["most_expensive_by_currency"].items():
-                    description = purchase["Description"]
-                    amount = purchase["Amount"]
-                    category = purchase["category"]
-                    purchase_date = purchase["purchase_date"]
-
-                    print(f"  {currency}: {description} -- {amount:.2f} {currency}")
-                    print(f"  Category: {category}")
-                    print(f"  Date: {purchase_date}")
-            continue
-
         if pending_operation is not None:
             pending_operation["data"]["description"] = user_input
 
@@ -292,11 +263,12 @@ def main():
             print(f"Error: {err}")
             continue
 
-        if pending_operation is not None:
-            if pending_operation["type"] == "spending":
-                print("What did you spend the money on?")
-            else:
-                print("What was the source of this income?")
+        if pending_operation:
+            for operation in pending_operation:
+                if operation["type"] == "spending":
+                    print("What did you spend the money on?")
+                else:
+                    print("What was the source of this income?")
 
         elif operations:
             print("Operations saved to database")

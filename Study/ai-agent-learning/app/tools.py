@@ -1,4 +1,4 @@
-from database import get_monthly_summary, get_monthly_income
+from app.database import get_monthly_summary, get_monthly_income
 from decimal import Decimal
 from datetime import date
 

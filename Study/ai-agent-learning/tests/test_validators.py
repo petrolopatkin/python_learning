@@ -1,6 +1,6 @@
 import pytest 
 
-from validators import validate_spending, validate_income
+from app.validators import validate_spending, validate_income
 
 def test_validate_spending_accepts_dict():
     data = {

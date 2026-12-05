@@ -1,6 +1,6 @@
-from main import parse_operations
+from app.main import parse_operations
+import app.main as main
 import json
-import main
 import pymysql
 import pytest
 from unittest.mock import patch
@@ -152,11 +152,11 @@ def test_parse_operations_handles_multiple_pending_operations():
     
 def test_ask_gemini_api_error(capsys):
     with patch("builtins.input", side_effect=["coffee 3 EUR", "exit"]):
-        with patch("main.ask_gemini", side_effect=errors.APIError(
+        with patch("app.main.ask_gemini", side_effect=errors.APIError(
             code=500,
             response_json={"error": {"message": "Test error"}}
         )) as mock_gemini:
-            with patch("main.save_spending") as mock_save:
+            with patch("app.main.save_spending") as mock_save:
                 main.main()
 
     output = capsys.readouterr().out
@@ -183,8 +183,8 @@ def test_main_handles_mysql_error(capsys):
         })
 
     with patch("builtins.input", side_effect=["coffee 3 EUR", "exit"]):
-        with patch("main.ask_gemini", return_value=gemini_response) as mock_gemini:
-            with patch("main.save_operations", side_effect=pymysql.MySQLError("Database error")) as mock_save:
+        with patch("app.main.ask_gemini", return_value=gemini_response) as mock_gemini:
+            with patch("app.main.save_operations", side_effect=pymysql.MySQLError("Database error")) as mock_save:
                 main.main()
 
     output = capsys.readouterr().out
@@ -196,8 +196,8 @@ def test_main_handles_mysql_error(capsys):
 
 def test_main_exits_without_processing(capsys):
     with patch("builtins.input", side_effect= ["exit"]):
-        with patch("main.ask_gemini") as mock_gemini:
-            with patch("main.save_spending") as mock_save:
+        with patch("app.main.ask_gemini") as mock_gemini:
+            with patch("app.main.save_spending") as mock_save:
                 main.main()
 
     output = capsys.readouterr().out

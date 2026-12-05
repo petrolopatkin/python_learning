@@ -13,6 +13,7 @@ The project also provides monthly financial reports and uses function calling to
 - Stores financial records in a MySQL database
 - Generates monthly spending and income reports
 - Uses Gemini function calling to retrieve financial summaries
+- Requests additional information when transaction descriptions are missing
 
 ## Tech Stack
 
@@ -21,24 +22,50 @@ The project also provides monthly financial reports and uses function calling to
 - MySQL — database for storing financial records
 - PyMySQL — MySQL database connection
 - pytest — automated testing
+- python-dotenv — environment variable management 
 
 ## Usage
 
-### Run the application:
+Run the application
+```bash
+python -m app.main
+```
+Once the application starts, you can interact with the assistant using natural language messages.
 
-python main.py
+- "ask" — submit financial transactions or ask questions about your financial records.
+- "exit" — exit the application.
 
-### Once the application starts, you can interact with the assistant using the following commands:
+### Examples
 
-- "ask" — enter a natural-language message describing income or spending
-- "report" — request monthly financial reports
-- "exit" — exit the application
+#### 1. Recording an expense
+```bash
+ask I spent 25 euros on books today.
+```
+The assistant extracts the transaction details, validates the data, and saves the expense to the database.
 
-### Example:
+#### 2. Recording multiple transactions
+```bash
+ask I spent 30 euros on groceries and received 100 euros from my part-time job today.
+```
+The assistant identifies separate income and spending transactions, validates and saves them individually.
 
-ask I spent 25 dollars on books today
+#### 3. Recording income
+```bash
+ask I received 500 euros from my part-time job today.
+```
+The assistant extracts and validates the income details before saving them to the database.
 
-The assistant extracts the transaction details, validates the data, and saves the record to the database.
+#### 4. Generating a monthly spending report
+```bash
+ask What did I spend money on this month?
+```
+The assistant retrieves the recorded expenses and provides a monthly spending summary.
+
+#### 5. Generating a monthly income report
+```bash
+ask How much money I earned this month?
+```
+The assistant retrieves the recorded income and provides a monthly income summary.
 
 ## Installation and Setup
 
@@ -48,7 +75,7 @@ The assistant extracts the transaction details, validates the data, and saves th
 git clone <repository-url>
 cd ai-agent-learning
 ```
-### 2. Create and activate virtua environment 
+### 2. Create and activate virtual environment 
 ```bash
 python -m venv .venv
 ```

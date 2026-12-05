@@ -1,7 +1,7 @@
 import pytest
 import pymysql
 from unittest.mock import MagicMock, patch, ANY
-from database import save_spending, save_income, save_operations
+from app.database import save_spending, save_income, save_operations
 
 def test_save_operations_rolls_back_on_mysql_error():
     fake_connection = MagicMock()
@@ -27,7 +27,7 @@ def test_save_operations_rolls_back_on_mysql_error():
         }
     ]
 
-    with patch("database.get_db_connection", return_value=fake_connection):
+    with patch("app.database.get_db_connection", return_value=fake_connection):
         with pytest.raises(pymysql.MySQLError, match="Test Database Error"):
             save_operations(operations)
 
@@ -50,7 +50,7 @@ def test_save_operations_handles_connection_error():
         }
     ]
 
-    with patch("database.get_db_connection", side_effect=pymysql.MySQLError("Connection failed")):
+    with patch("app.database.get_db_connection", side_effect=pymysql.MySQLError("Connection failed")):
         with pytest.raises(pymysql.MySQLError, match="Connection failed"):
             save_operations(operations)
 
@@ -138,7 +138,7 @@ def test_save_operations_rolls_back_on_commit_error():
             }
         ]
 
-    with patch("database.get_db_connection", return_value=fake_connection):
+    with patch("app.database.get_db_connection", return_value=fake_connection):
         with pytest.raises(pymysql.MySQLError, match="Commit failed"):
             save_operations(operations)
 
